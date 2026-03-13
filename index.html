@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Particle Button</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+    
+    body {
+      font-family: 'Orbitron', sans-serif;
+      overflow: hidden;
+    }
+    
+    .galaxy-bg {
+      background: radial-gradient(ellipse at center, #1a0a2e 0%, #0d0015 50%, #000000 100%);
+      position: relative;
+    }
+    
+    .galaxy-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 160px 120px, #ffffff, transparent),
+        radial-gradient(2px 2px at 200px 50px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 250px 160px, #ffffff, transparent),
+        radial-gradient(2px 2px at 300px 90px, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 350px 200px, #ffffff, transparent),
+        radial-gradient(2px 2px at 400px 150px, rgba(255,255,255,0.8), transparent);
+      background-size: 450px 250px;
+      animation: twinkle 8s ease-in-out infinite;
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+    
+    .galaxy-button {
+      position: relative;
+      padding: 20px 60px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: visible;
+      transition: all 0.3s ease;
+      box-shadow: 
+        0 0 20px rgba(102, 126, 234, 0.5),
+        0 0 40px rgba(118, 75, 162, 0.3),
+        0 0 60px rgba(240, 147, 251, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
+      z-index: 10;
+    }
+    
+    .galaxy-button::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 53px;
+      background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff, #5f27cd);
+      background-size: 400% 400%;
+      animation: gradient-rotate 3s ease infinite;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .galaxy-button:hover::before {
+      opacity: 1;
+    }
+    
+    .galaxy-button::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: 49px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      z-index: -1;
+    }
+    
+    .galaxy-button:hover {
+      transform: scale(1.05);
+      box-shadow: 
+        0 0 30px rgba(102, 126, 234, 0.7),
+        0 0 60px rgba(118, 75, 162, 0.5),
+        0 0 90px rgba(240, 147, 251, 0.3);
+    }
+    
+    .galaxy-button:active {
+      transform: scale(0.98);
+    }
+    
+    @keyframes gradient-rotate {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .particle-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: particle-explode var(--duration) ease-out forwards;
+    }
+    
+    @keyframes particle-explode {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0);
+        opacity: 0;
+      }
+    }
+    
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid;
+      pointer-events: none;
+      animation: ring-expand 0.8s ease-out forwards;
+    }
+    
+    @keyframes ring-expand {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+      }
+    }
+    
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkle-fade 1.5s ease-out forwards;
+    }
+    
+    @keyframes sparkle-fade {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+      }
+      50% {
+        transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--sx) * 1.5), calc(-50% + var(--sy) * 1.5)) scale(0);
+        opacity: 0;
+      }
+    }
+    
+    .glow-burst {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: glow-pulse 0.6s ease-out forwards;
+    }
+    
+    @keyframes glow-pulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0;
+      }
+    }
+    
+    .nebula-trail {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(3px);
+      pointer-events: none;
+      animation: nebula-drift var(--nebula-duration) ease-out forwards;
+    }
+    
+    @keyframes nebula-drift {
+      0% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--nx)), calc(-50% + var(--ny))) scale(0.3) rotate(180deg);
+        opacity: 0;
+      }
+    }
+    
+    .click-counter {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="galaxy-bg h-full w-full flex items-center justify-center">
+  <div class="particle-container" id="particleContainer"></div>
+  <div class="relative flex flex-col items-center"><button class="galaxy-button" id="galaxyBtn"> <span id="buttonText">Explode</span> </button>
+   <div class="click-counter"><span id="clickCount">0</span> explosions
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      button_text: 'Explode',
+      primary_color: '#667eea',
+      secondary_color: '#764ba2',
+      accent_color: '#f093fb',
+      text_color: '#ffffff',
+      background_color: '#0d0015'
+    };
+
+    let clickCount = 0;
+    const particleContainer = document.getElementById('particleContainer');
+    const galaxyBtn = document.getElementById('galaxyBtn');
+    const buttonTextEl = document.getElementById('buttonText');
+    const clickCountEl = document.getElementById('clickCount');
+
+    const particleColors = [
+      '#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', 
+      '#5f27cd', '#00d2d3', '#ff9f43', '#ee5a24', '#0abde3',
+      '#10ac84', '#f368e0', '#3742fa', '#ff6348', '#7bed9f'
+    ];
+
+    function createParticle(x, y) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      
+      const size = Math.random() * 12 + 4;
+      const angle = Math.random() * Math.PI * 2;
+      const velocity = Math.random() * 250 + 150;
+      const tx = Math.cos(angle) * velocity;
+      const ty = Math.sin(angle) * velocity;
+      const duration = Math.random() * 1 + 0.8;
+      const color = particleColors[Math.floor(Math.random() * particleColors.length)];
+      
+      particle.style.cssText = `
+        left: ${x}px;
+        top: ${y}px;
+        width: ${size}px;
+        height: ${size}px;
+        background: radial-gradient(circle, ${color} 0%, transparent 70%);
+        box-shadow: 0 0 ${size}px ${color}, 0 0 ${size * 2}px ${color};
+        --tx: ${tx}px;
+        --ty: ${ty}px;
+        --duration: ${duration}s;
+      `;
+      
+      particleContainer.appendChild(particle);
+      
+      setTimeout(() => particle.remove(), duration * 1000);
+    }
+
+    function createRing(x, y, delay, size, color) {
+      setTimeout(() => {
+        const ring = document.createElement('div');
+        ring.className = 'ring';
+        ring.style.cssText = `
+          left: ${x}px;
+          top: ${y}px;
+          width: ${size}px;
+          height: ${size}px;
+          border-color: ${color};
+          box-shadow: 0 0 20px ${color}, inset 0 0 20px ${color};
+        `;
+        particleContainer.appendChild(ring);
+        setTimeout(() => ring.remove(), 800);
+      }, delay);
+    }
+
+    function createSparkle(x, y, delay) {
+      setTimeout(() => {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 100 + 50;
+        const sx = Math.cos(angle) * distance;
+        const sy = Math.sin(angle) * distance;
+        
+        sparkle.style.cssText = `
+          left: ${x}px;
+          top: ${y}px;
+          --sx: ${sx}px;
+          --sy: ${sy}px;
+          box-shadow: 0 0 6px #fff, 0 0 12px #fff, 0 0 18px #fff;
+        `;
+        particleContainer.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1500);
+      }, delay);
+    }
+
+    function createGlowBurst(x, y) {
+      const glow = document.createElement('div');
+      glow.className = 'glow-burst';
+      const color = particleColors[Math.floor(Math.random() * particleColors.length)];
+      glow.style.cssText = `
+        left: ${x}px;
+        top: ${y}px;
+        width: 100px;
+        height: 100px;
+        background: radial-gradient(circle, ${color} 0%, transparent 70%);
+      `;
+      particleContainer.appendChild(glow);
+      setTimeout(() => glow.remove(), 600);
+    }
+
+    function createNebulaTrail(x, y) {
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          const nebula = document.createElement('div');
+          nebula.className = 'nebula-trail';
+          const size = Math.random() * 40 + 20;
+          const angle = Math.random() * Math.PI * 2;
+          const distance = Math.random() * 200 + 100;
+          const nx = Math.cos(angle) * distance;
+          const ny = Math.sin(angle) * distance;
+          const duration = Math.random() * 1.5 + 1;
+          const color = particleColors[Math.floor(Math.random() * particleColors.length)];
+          
+          nebula.style.cssText = `
+            left: ${x}px;
+            top: ${y}px;
+            width: ${size}px;
+            height: ${size}px;
+            background: radial-gradient(ellipse, ${color} 0%, transparent 70%);
+            --nx: ${nx}px;
+            --ny: ${ny}px;
+            --nebula-duration: ${duration}s;
+          `;
+          particleContainer.appendChild(nebula);
+          setTimeout(() => nebula.remove(), duration * 1000);
+        }, i * 30);
+      }
+    }
+
+    function triggerExplosion(e) {
+      const rect = galaxyBtn.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      
+      // Create glow burst
+      createGlowBurst(x, y);
+      
+      // Create particles
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => createParticle(x, y), i * 10);
+      }
+      
+      // Create expanding rings
+      createRing(x, y, 0, 200, '#ff6b6b');
+      createRing(x, y, 100, 280, '#48dbfb');
+      createRing(x, y, 200, 360, '#ff9ff3');
+      
+      // Create sparkles
+      for (let i = 0; i < 20; i++) {
+        createSparkle(x, y, Math.random() * 200);
+      }
+      
+      // Create nebula trails
+      createNebulaTrail(x, y);
+      
+      // Update counter
+      clickCount++;
+      clickCountEl.textContent = clickCount;
+    }
+
+    galaxyBtn.addEventListener('click', triggerExplosion);
+
+    // Element SDK initialization
+    async function onConfigChange(config) {
+      buttonTextEl.textContent = config.button_text || defaultConfig.button_text;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['button_text', config.button_text || defaultConfig.button_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9da02abd936b7f45',t:'MTc3MzEyMzEzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
